@@ -1,0 +1,19 @@
+
+# General Search Engine Crawlers
+User-agent: *
+Allow: /
+
+# OpenAI ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI GPT Training Crawler
+User-agent: GPTBot
+Allow: /
+
+# ChatGPT User Requests
+User-agent: ChatGPT-User
+Allow: /
+
+# Sitemap
+Sitemap: https://gfornex.com/sitemap.xml

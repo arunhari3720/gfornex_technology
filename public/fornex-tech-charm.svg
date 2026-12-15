@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 292" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="35" y1="30" x2="200" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#E2E8F0"/><stop offset=".5" stop-color="#64748B"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient>
+    <linearGradient id="chip" x1="60" y1="80" x2="180" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+  </defs>
+  <path d="M120 4C96 4 96 38 120 38s24-34 0-34Z" stroke="url(#metal)" stroke-width="5"/><path d="M120 38v27" stroke="url(#metal)" stroke-width="5"/>
+  <rect x="53" y="65" width="134" height="155" rx="22" fill="url(#chip)" stroke="url(#metal)" stroke-width="5"/><rect x="75" y="88" width="90" height="109" rx="12" stroke="#93C5FD" stroke-width="2"/>
+  <path d="m91 127 17 17-17 17m28 0h29" stroke="#BFDBFE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 95H39m14 25H39m14 25H39m14 25H39m148-75h14m-14 25h14m-14 25h14m-14 25h14" stroke="url(#metal)" stroke-width="5" stroke-linecap="round"/>
+  <path d="m80 220-14 30m94-30 14 30m-54-30v40" stroke="url(#metal)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="273" r="7" fill="#60A5FA"/>
+</svg>
