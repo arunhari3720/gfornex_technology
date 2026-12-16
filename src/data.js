@@ -45,10 +45,26 @@ export const samples = [
 /* SAMPLE ONLY: replace with real client feedback before launch */
 
 export const testimonials = [
-  { name: "Client name", role: "Company, City", quote: "Replace this with a real quote from a client about working with Fornex." },
-  { name: "Client name", role: "Company, City", quote: "Replace this with a second real client quote about the result." },
-  { name: "Client name", role: "Company, City", quote: "Replace this with a third real client quote about support after launch." },
-  { name: "Client name", role: "Company, City", quote: "Replace this with a fourth real client quote about communication." },
+  {
+    name: "Thirupathi Agencies",
+    role: "FMCG Distributor, Madurai",
+    quote: "Website development and digital presence for our FMCG distribution business."
+  },
+  {
+    name: "MS Paints",
+    role: "Paints & Supplies, Madurai",
+    quote: "A professional digital platform to showcase our business and services."
+  },
+  {
+    name: "Dr Pharmacy",
+    role: "Pharmacy, Madurai",
+    quote: "A digital solution designed to support our pharmacy business and product management."
+  },
+  {
+    name: "King Fitness",
+    role: "Fitness & Gym, Tiruchirappalli",
+    quote: "A modern digital presence designed to showcase our fitness services and connect with customers."
+  },
 ];
 
 export const faqs = [
