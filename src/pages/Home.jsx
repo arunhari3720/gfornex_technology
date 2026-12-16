@@ -431,7 +431,7 @@ const whyPillars = [
     points: ["Upfront scope and timeline", "Milestone-based delivery", "Review before every release"],
   },
   {
-    icon: FaArrowTrendUp,
+    icon:    FaArrowTrendUp,
     title: "Built to grow with you",
     challenge: "A website or system that works today can slow down or break as traffic, users and features increase.",
     solution: "Clean architecture and modern stacks that handle growth without forcing a full rebuild.",
