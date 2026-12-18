@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <PendulumWipeHero
       height="100svh"
-      brand="FORNEX IT SOLUTIONS"
+   brand="Gfornex Technologies"
       links={[
         { label: "Home", href: "/" },
         { label: "Our Services", href: "/services" },

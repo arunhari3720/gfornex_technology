@@ -4,9 +4,9 @@ import { LOGO_FULL } from "../data";
 
 export function Brand() {
   return (
-    <Link to="/" className="inline-flex items-center" aria-label="Fornex IT Solutions">
-      <img src={LOGO_FULL} alt="Fornex IT Solutions" className="h-9 w-auto" />
-    </Link>
+   <Link to="/" className="inline-flex items-center" aria-label="Gfornex Technologies">
+  <img src={LOGO_FULL} alt="Gfornex Technologies" className="h-9 w-auto" />
+</Link>
   );
 }
 
