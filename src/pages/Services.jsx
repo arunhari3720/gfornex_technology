@@ -1112,42 +1112,104 @@ function ServiceOverview() {
 }
 
 export default function Services() {
-   useEffect(() => {
-    document.title =
-      "Web Development, SEO & Digital Marketing Services | GFORNEX Technologies";
+ useEffect(() => {
+  // Page Title
+  document.title =
+    "Web Development, SEO & Digital Marketing Services | Gfornex Technologies";
 
-    const description =
-      "Explore GFORNEX Technologies services including website development, mobile app development, SEO, Google Business Profile optimization, Google Ads and Meta Ads to grow your business.";
+  // Meta Helper
+  const setMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-    // Meta Description
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    metaDescription.setAttribute("content", description);
+    tag.setAttribute("content", content);
+  };
 
-    // Canonical URL
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
+  // Open Graph Helper
+  const setPropertyMeta = (property, content) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
     );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute(
-      "href",
-      "https://gfornex.com/services"
-    );
-  }, []);
+    tag.setAttribute("content", content);
+  };
+
+  // Twitter Helper
+  const setTwitterMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
+    }
+
+    tag.setAttribute("content", content);
+  };
+
+  // Meta Description
+  const description =
+    "Explore Gfornex Technologies services in Madurai, including website development, custom software, mobile app development, SEO, Google Business Profile optimization, Google Ads and Meta Ads to help businesses grow online.";
+
+  setMeta("description", description);
+
+  // Meta Keywords (Google does not use this tag for ranking)
+  setMeta(
+    "keywords",
+    "Gfornex Technologies services, web development company Madurai, website development Madurai, custom software development, mobile app development, SEO services Madurai, digital marketing agency Madurai, Google Business Profile optimization, Google Ads management, Meta Ads management, social media marketing, web design services"
+  );
+
+  // Robots
+  setMeta("robots", "index, follow");
+
+  // Open Graph
+  setPropertyMeta(
+    "og:title",
+    "Web Development, SEO & Digital Marketing Services | Gfornex Technologies"
+  );
+
+  setPropertyMeta("og:description", description);
+  setPropertyMeta("og:type", "website");
+  setPropertyMeta(
+    "og:url",
+    "https://gfornex.com/services"
+  );
+
+  // Twitter
+  setTwitterMeta("twitter:card", "summary_large_image");
+  setTwitterMeta(
+    "twitter:title",
+    "Our Services | Gfornex Technologies"
+  );
+  setTwitterMeta("twitter:description", description);
+
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute(
+    "href",
+    "https://gfornex.com/services"
+  );
+}, []);
 
   return (
     <main className="overflow-hidden bg-white text-slate-900">

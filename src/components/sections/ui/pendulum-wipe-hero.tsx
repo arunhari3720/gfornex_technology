@@ -334,7 +334,7 @@ const ArrowIcon = () => (
 export function PendulumWipeHero({
   height = "100svh",
 brand = "Gfornex Technologies",
-,  links = DEFAULT_LINKS,
+links = DEFAULT_LINKS,
   questions = DEFAULT_QUESTIONS,
   answers = DEFAULT_ANSWERS,
   tagline = "We engineer digital experiences and technology solutions that move businesses forward.",

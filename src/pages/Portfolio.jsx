@@ -106,43 +106,104 @@ const clients = [
 ];
 
 export default function Portfolio() {
-   useEffect(() => {
-    document.title =
-      "Our Portfolio | Website Development & SEO Projects | GFORNEX Technologies";
+ useEffect(() => {
+  // Page Title
+  document.title =
+    "Our Portfolio | Website Development & SEO Projects | Gfornex Technologies";
 
-    const description =
-      "Explore GFORNEX Technologies portfolio featuring website development, custom software solutions, UI/UX projects and SEO case studies, including Thirupathi Agencies in Madurai.";
+  // Meta Helper
+  const setMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-    // Meta Description
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    metaDescription.setAttribute("content", description);
+    tag.setAttribute("content", content);
+  };
 
-    // Canonical URL
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
+  // Open Graph Helper
+  const setPropertyMeta = (property, content) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
     );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute(
-      "href",
-      "https://gfornex.com/portfolio"
-    );
-  }, []);
+    tag.setAttribute("content", content);
+  };
 
+  // Twitter Helper
+  const setTwitterMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
+    }
+
+    tag.setAttribute("content", content);
+  };
+
+  // Meta Description
+  const description =
+    "Explore Gfornex Technologies portfolio featuring website development, custom software, web applications, UI/UX design and SEO projects. Discover digital solutions and client projects, including Thirupathi Agencies in Madurai.";
+
+  setMeta("description", description);
+
+  // Meta Keywords (Google does not use this tag for ranking)
+  setMeta(
+    "keywords",
+    "Gfornex Technologies portfolio, website development projects, web design portfolio, SEO projects Madurai, custom software projects, web application development, UI UX design projects, digital marketing portfolio, Thirupathi Agencies website, website developers Madurai"
+  );
+
+  // Robots
+  setMeta("robots", "index, follow");
+
+  // Open Graph
+  setPropertyMeta(
+    "og:title",
+    "Our Portfolio | Website Development & SEO Projects | Gfornex Technologies"
+  );
+
+  setPropertyMeta("og:description", description);
+  setPropertyMeta("og:type", "website");
+  setPropertyMeta(
+    "og:url",
+    "https://gfornex.com/portfolio"
+  );
+
+  // Twitter
+  setTwitterMeta("twitter:card", "summary_large_image");
+  setTwitterMeta(
+    "twitter:title",
+    "Our Portfolio | Gfornex Technologies"
+  );
+  setTwitterMeta("twitter:description", description);
+
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute(
+    "href",
+    "https://gfornex.com/portfolio"
+  );
+}, []);
   return (
     <>
       <PageIntro

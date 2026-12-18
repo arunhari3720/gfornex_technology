@@ -18,42 +18,87 @@ import ContactForm from "../components/ContactForm";
 import { PageIntro } from "../components/Shared";
 
 export default function Contact() {
-  useEffect(() => {
-    // Page Title
-    document.title = "Contact Us | GFORNEX Technologies";
+useEffect(() => {
+  // Page Title
+  document.title =
+    "Contact Gfornex Technologies | Web Development & SEO in Madurai";
 
-    // Meta Description
-    const description =
-      "Contact GFORNEX Technologies to discuss your website development, web application, SEO, and digital marketing projects.";
+  // Meta Description
+  const setMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    metaDescription.setAttribute("content", description);
+    tag.setAttribute("content", content);
+  };
 
-    // Canonical URL
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
+  // Open Graph Metadata
+  const setPropertyMeta = (property, content) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
     );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute(
-      "href",
-      "https://gfornex.com/contact"
-    );
-  }, []);
+    tag.setAttribute("content", content);
+  };
+
+  setMeta(
+    "description",
+    "Contact Gfornex Technologies, a Madurai-based web development and digital solutions company, for website development, custom software, mobile apps, SEO and digital marketing services."
+  );
+
+  // Meta Keywords (Google does not use this tag for ranking)
+  setMeta(
+    "keywords",
+    "contact Gfornex Technologies, web development company Madurai, website development Madurai, software development Madurai, custom web applications, mobile app development, SEO services Madurai, digital marketing agency Madurai"
+  );
+
+  // Robots
+  setMeta("robots", "index, follow");
+
+  // Open Graph
+  setPropertyMeta(
+    "og:title",
+    "Contact Gfornex Technologies | Web Development in Madurai"
+  );
+
+  setPropertyMeta(
+    "og:description",
+    "Get in touch with Gfornex Technologies for website development, custom software, mobile apps, SEO and digital marketing solutions."
+  );
+
+  setPropertyMeta("og:type", "website");
+
+  setPropertyMeta(
+    "og:url",
+    "https://gfornex.com/contact"
+  );
+
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute(
+    "href",
+    "https://gfornex.com/contact"
+  );
+}, []);
 
   return (
     <>

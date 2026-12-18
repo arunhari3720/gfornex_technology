@@ -967,39 +967,83 @@ function BigMarquee() {
 
 function AboutCTA() {
   const reduce = useReducedMotion();
-  useEffect(() => {
-    document.title = "About Us | GFORNEX Technologies";
+ useEffect(() => {
+  document.title =
+    "About Gfornex Technologies | Web Development & Digital Marketing in Madurai";
 
-    const setMeta = (name, content) => {
-      let tag = document.querySelector(`meta[name="${name}"]`);
+  const setMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-      if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute("name", name);
-        document.head.appendChild(tag);
-      }
-
-      tag.setAttribute("content", content);
-    };
-
-    setMeta(
-      "description",
-      "Learn about GFORNEX Technologies and our digital solutions."
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute(
-      "href",
-      "https://gfornex.com/about"
+    tag.setAttribute("content", content);
+  };
+
+  const setPropertyMeta = (property, content) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
     );
-  }, []);
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
+    }
+
+    tag.setAttribute("content", content);
+  };
+
+  // Meta Description
+  setMeta(
+    "description",
+    "Gfornex Technologies is a Madurai-based technology company offering website development, custom software development, mobile app development, SEO and digital marketing services."
+  );
+
+  // Meta Keywords (Google does not use this for ranking)
+  setMeta(
+    "keywords",
+    "Gfornex Technologies, web development company in Madurai, website development Madurai, custom software development, mobile app development, digital marketing agency Madurai, SEO services Madurai, software company in Madurai, web design services"
+  );
+
+  // Robots
+  setMeta("robots", "index, follow");
+
+  // Open Graph
+  setPropertyMeta(
+    "og:title",
+    "About Gfornex Technologies | Web Development in Madurai"
+  );
+
+  setPropertyMeta(
+    "og:description",
+    "Learn about Gfornex Technologies, delivering website development, custom software, mobile apps, SEO and digital marketing solutions."
+  );
+
+  setPropertyMeta("og:type", "website");
+
+  setPropertyMeta(
+    "og:url",
+    "https://gfornex.com/about"
+  );
+
+  // Canonical URL
+  let canonical = document.querySelector('link[rel="canonical"]');
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute(
+    "href",
+    "https://gfornex.com/about"
+  );
+}, []);
 
 
   return (

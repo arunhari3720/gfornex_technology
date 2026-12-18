@@ -663,40 +663,98 @@ function FinalCTA() {
 
 /* ---------- PAGE ---------- */
 export default function Home() {
-   useEffect(() => {
-    document.title =
-      "GFORNEX Technologies | Website Development & Digital Solutions";
+useEffect(() => {
+  // Page Title
+  document.title =
+    "Gfornex Technologies | Web Development & Digital Marketing in Madurai";
 
-    const description =
-      "GFORNEX Technologies delivers professional website development, custom software solutions, UI/UX design, SEO and digital marketing services to help businesses grow.";
+  // Meta Helper
+  const setMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-    // Meta Description
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    metaDescription.setAttribute("content", description);
+    tag.setAttribute("content", content);
+  };
 
-    // Canonical URL
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
+  // Open Graph Helper
+  const setPropertyMeta = (property, content) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
     );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute("href", "https://gfornex.com/");
-  }, []);
+    tag.setAttribute("content", content);
+  };
 
+  // Twitter Helper
+  const setTwitterMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
+    }
+
+    tag.setAttribute("content", content);
+  };
+
+  // Meta Description
+  const description =
+    "Gfornex Technologies is a technology and digital solutions company in Madurai offering professional website development, custom software, web applications, UI/UX design, SEO and digital marketing services to help businesses grow.";
+
+  setMeta("description", description);
+
+  // Meta Keywords (Google does not use this tag for ranking)
+  setMeta(
+    "keywords",
+    "Gfornex Technologies, web development company in Madurai, website development Madurai, software development company Madurai, custom software development, web application development, UI UX design, SEO services Madurai, digital marketing agency Madurai, business website development"
+  );
+
+  // Robots
+  setMeta("robots", "index, follow");
+
+  // Open Graph
+  setPropertyMeta(
+    "og:title",
+    "Gfornex Technologies | Web Development & Digital Marketing in Madurai"
+  );
+
+  setPropertyMeta("og:description", description);
+  setPropertyMeta("og:type", "website");
+  setPropertyMeta("og:url", "https://gfornex.com/");
+
+  // Twitter
+  setTwitterMeta("twitter:card", "summary_large_image");
+  setTwitterMeta(
+    "twitter:title",
+    "Gfornex Technologies | Digital Solutions"
+  );
+  setTwitterMeta("twitter:description", description);
+
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute("href", "https://gfornex.com/");
+}, []);
 
   return (
     // overflow-x-clip (not overflow-hidden) so the sticky column in "Why" works

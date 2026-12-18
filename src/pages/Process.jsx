@@ -103,42 +103,104 @@ const steps = [
 
 
 export default function Process() {
-   useEffect(() => {
-    document.title =
-      "Our Process | Business Strategy & Digital Solutions | GFORNEX Technologies";
+  useEffect(() => {
+  // Page Title
+  document.title =
+    "Our Process | Business Strategy & Digital Solutions | Gfornex Technologies";
 
-    const description =
-      "Discover how GFORNEX Technologies transforms business challenges into growth through discovery, market research, digital strategy, website development, SEO and continuous optimization.";
+  // Meta Helper
+  const setMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-    // Meta Description
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    metaDescription.setAttribute("content", description);
+    tag.setAttribute("content", content);
+  };
 
-    // Canonical URL
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
+  // Open Graph Helper
+  const setPropertyMeta = (property, content) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
     );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute(
-      "href",
-      "https://gfornex.com/process"
-    );
-  }, []);
+    tag.setAttribute("content", content);
+  };
+
+  // Twitter Helper
+  const setTwitterMeta = (name, content) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
+    }
+
+    tag.setAttribute("content", content);
+  };
+
+  // Meta Description
+  const description =
+    "Discover how Gfornex Technologies, a Madurai-based digital solutions company, turns business challenges into growth through research, digital strategy, website development, custom software, SEO and continuous optimization.";
+
+  setMeta("description", description);
+
+  // Meta Keywords (Google does not use this tag for ranking)
+  setMeta(
+    "keywords",
+    "Gfornex Technologies process, website development process, digital strategy Madurai, business strategy, web development company Madurai, SEO strategy Madurai, custom software development, digital transformation, website design process, digital marketing strategy"
+  );
+
+  // Robots
+  setMeta("robots", "index, follow");
+
+  // Open Graph
+  setPropertyMeta(
+    "og:title",
+    "Our Process | Business Strategy & Digital Solutions | Gfornex Technologies"
+  );
+
+  setPropertyMeta("og:description", description);
+  setPropertyMeta("og:type", "website");
+  setPropertyMeta(
+    "og:url",
+    "https://gfornex.com/process"
+  );
+
+  // Twitter
+  setTwitterMeta("twitter:card", "summary_large_image");
+  setTwitterMeta(
+    "twitter:title",
+    "Our Process | Gfornex Technologies"
+  );
+  setTwitterMeta("twitter:description", description);
+
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute(
+    "href",
+    "https://gfornex.com/process"
+  );
+}, []);
 
   return (
     <>
