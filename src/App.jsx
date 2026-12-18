@@ -97,6 +97,7 @@ import Portfolio from "./pages/Portfolio";
 import FAQPage from "./pages/FAQPage";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import AIAssistant from "./components/AIAssitant";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -126,6 +127,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <AIAssistant />
 
       <Footer />
     </div>
