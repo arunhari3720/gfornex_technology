@@ -42,7 +42,9 @@ const footerLinks = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Portfolio", "/portfolio"],
+  ["Careers", "/careers"],
   ["Contact", "/contact"],
+  ["Blogs", "/blog"],
 ];
 
 const socialLinks = [

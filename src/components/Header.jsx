@@ -16,6 +16,8 @@ const nav = [
   ["Services", "/services"],
   ["Process", "/process"],
   ["Portfolio", "/portfolio"],
+  ["Careers", "/careers"],
+  ["Blogs", "/blog"],
   ["FAQ", "/faq"],
 ];
 
