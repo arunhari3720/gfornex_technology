@@ -1,246 +1,4 @@
-// import { useState } from "react";
-// import { Link } from "react-router-dom";
-// import {
-//   ArrowDownRight,
-//   ArrowUpRight,
-//   BriefcaseBusiness,
-//   MapPin,
-//   Clock3,
-//   UsersRound,
-//   CalendarDays,
-//   Search,
-// } from "lucide-react";
-// import {
-//   usePublicQuery,
-//   withQuery,
-//   canonical,
-//   usePageMeta,
-//   Reveal,
-//   Eyebrow,
-//   Loading,
-//   Empty,
-//   Pagination,
-//   pretty,
-//   dateText,
-//   buttonClass,
-//   inputClass,
-//   idOf,
-// } from "./_public";
-// export default function Career() {
-//   const [page, setPage] = useState(1),
-//     [employmentType, setEmploymentType] = useState(""),
-//     [departmentInput, setDepartmentInput] = useState(""),
-//     [department, setDepartment] = useState("");
-//   const limit = 10,
-//     q = usePublicQuery(
-//       withQuery("/jobs", { page, limit, employmentType, department }),
-//     ),
-//     jobs = q.data?.data || [];
-//   usePageMeta({
-//     title: "Careers",
-//     description:
-//       "Explore current career opportunities and join the technology team at Gfornex Technologies in Madurai.",
-//     url: canonical("/careers"),
-//   });
-//   return (
-//     <main className="bg-white text-brand-950">
-//       <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:px-8 sm:pt-44 lg:pb-24">
-//         <div className="container-width">
-//           <Reveal>
-//             <Eyebrow>Careers at Gfornex Technologies</Eyebrow>
-//             <h1 className="mt-8 max-w-5xl font-heading text-[clamp(3.5rem,9vw,8rem)] font-extrabold leading-[0.95] tracking-[-0.075em] text-brand-950">
-//               Build what’s <br />
-//               <span className="text-brand-500">next with us.</span>
-//             </h1>
-//           </Reveal>
-//           <Reveal
-//             delay={0.12}
-//             className="mt-9 flex flex-wrap items-end justify-between gap-6"
-//           >
-//             <p className="max-w-lg text-base leading-8 text-slate-500 sm:text-lg">
-//               Join a technology-driven team in Madurai creating meaningful
-//               digital experiences. Explore opportunities to learn, collaborate
-//               and build real solutions.
-//             </p>
-//             <a href="#open-positions" className={buttonClass}>
-//               Explore openings <ArrowDownRight size={19} />
-//             </a>
-//           </Reveal>
-//         </div>
-//       </section>
-//       <section
-//         id="open-positions"
-//         className="scroll-mt-28 bg-[#f5f6f8] px-5 py-20 sm:px-8 sm:py-28"
-//       >
-//         <div className="container-width">
-//           <Reveal>
-//             <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-//               <div>
-//                 <Eyebrow>Open positions</Eyebrow>
-//                 <h2 className="mt-5 font-heading text-4xl font-bold tracking-tight text-brand-950 sm:text-6xl">
-//                   Find your <span className="text-brand-500">next role.</span>
-//                 </h2>
-//               </div>
-//               <span className="rounded-full border border-brand-100 bg-white px-4 py-2 text-sm font-semibold text-brand-700">
-//                 {q.loading
-//                   ? "Loading…"
-//                   : q.error
-//                     ? "Openings unavailable"
-//                     : (q.data?.total || 0) +
-//                       " open position" +
-//                       ((q.data?.total || 0) === 1 ? "" : "s")}
-//               </span>
-//             </div>
-//           </Reveal>
-//           <div className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-brand-100 bg-white p-4">
-//             <label className="flex min-w-40 flex-1 flex-col gap-1.5 text-xs font-semibold text-slate-500 sm:flex-none">
-//               Employment type
-//               <select
-//                 className={inputClass}
-//                 value={employmentType}
-//                 onChange={(e) => {
-//                   setEmploymentType(e.target.value);
-//                   setPage(1);
-//                 }}
-//               >
-//                 <option value="">All types</option>
-//                 {[
-//                   "full-time",
-//                   "part-time",
-//                   "internship",
-//                   "contract",
-//                   "freelance",
-//                 ].map((x) => (
-//                   <option key={x} value={x}>
-//                     {pretty(x)}
-//                   </option>
-//                 ))}
-//               </select>
-//             </label>
-//             <form
-//               className="flex flex-1 flex-wrap items-end gap-2"
-//               onSubmit={(e) => {
-//                 e.preventDefault();
-//                 setDepartment(departmentInput.trim());
-//                 setPage(1);
-//               }}
-//             >
-//               <label className="flex min-w-[150px] flex-1 flex-col gap-1.5 text-xs font-semibold text-slate-500">
-//                 Department
-//                 <input
-//                   className={inputClass}
-//                   placeholder="Exact department name"
-//                   value={departmentInput}
-//                   onChange={(e) => setDepartmentInput(e.target.value)}
-//                 />
-//               </label>
-//               <button type="submit" className={buttonClass + " px-4 py-3"}>
-//                 <Search size={16} /> Filter
-//               </button>
-//             </form>
-//             {(employmentType || department) && (
-//               <button
-//                 type="button"
-//                 className="px-3 py-3 text-sm font-semibold text-brand-600"
-//                 onClick={() => {
-//                   setEmploymentType("");
-//                   setDepartment("");
-//                   setDepartmentInput("");
-//                   setPage(1);
-//                 }}
-//               >
-//                 Clear filters
-//               </button>
-//             )}
-//           </div>
-//           {q.loading ? (
-//             <Loading />
-//           ) : q.error ? (
-//             <Empty
-//               title="Unable to load vacancies"
-//               description={q.error}
-//               reload={q.reload}
-//             />
-//           ) : jobs.length === 0 ? (
-//             <Empty
-//               title="No open positions"
-//               description="There aren’t any matching vacancies at the moment. Check back for new opportunities."
-//               icon={BriefcaseBusiness}
-//             />
-//           ) : (
-//             <div className="grid gap-4">
-//               {jobs.map((job, i) => (
-//                 <Reveal key={idOf(job)} delay={Math.min(i * 0.04, 0.16)}>
-//                   <article className="group flex flex-col gap-6 rounded-[1.75rem] border border-brand-100 bg-white p-6 transition hover:border-brand-300 hover:shadow-lg sm:flex-row sm:items-center sm:p-8">
-//                     <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-//                       <BriefcaseBusiness size={24} strokeWidth={1.6} />
-//                     </span>
-//                     <div className="min-w-0 flex-1">
-//                       <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-500">
-//                         {job.department || "Career opportunity"}
-//                       </p>
-//                       <h3 className="font-heading text-2xl font-bold text-brand-950">
-//                         {job.title}
-//                       </h3>
-//                       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
-//                         <span className="flex items-center gap-1.5">
-//                           <MapPin size={15} />
-//                           {job.location}
-//                         </span>
-//                         <span className="flex items-center gap-1.5">
-//                           <Clock3 size={15} />
-//                           {pretty(job.employmentType)} · {pretty(job.workMode)}
-//                         </span>
-//                         {job.openings && (
-//                           <span className="flex items-center gap-1.5">
-//                             <UsersRound size={15} />
-//                             {job.openings} opening
-//                             {job.openings === 1 ? "" : "s"}
-//                           </span>
-//                         )}
-//                         {job.deadline && (
-//                           <span className="flex items-center gap-1.5">
-//                             <CalendarDays size={15} />
-//                             Until {dateText(job.deadline)}
-//                           </span>
-//                         )}
-//                       </div>
-//                       {job.skills?.length > 0 && (
-//                         <div className="mt-4 flex flex-wrap gap-2">
-//                           {job.skills.slice(0, 6).map((skill) => (
-//                             <span
-//                               key={skill}
-//                               className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700"
-//                             >
-//                               {skill}
-//                             </span>
-//                           ))}
-//                         </div>
-//                       )}
-//                     </div>
-//                     <Link
-//                       to={"/careers/" + job.slug}
-//                       className={buttonClass + " self-start sm:self-center"}
-//                     >
-//                       View role <ArrowUpRight size={18} />
-//                     </Link>
-//                   </article>
-//                 </Reveal>
-//               ))}
-//             </div>
-//           )}
-//           <Pagination
-//             page={page}
-//             setPage={setPage}
-//             limit={limit}
-//             total={q.data?.total || 0}
-//             totalPages={q.data?.totalPages}
-//           />
-//         </div>
-//       </section>
-//     </main>
-//   );
-// }
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -293,12 +51,12 @@ export default function Career() {
 
   const hasFilters = Boolean(employmentType || department);
 
-  usePageMeta({
-    title: "Careers",
-    description:
-      "Explore current career opportunities and join the technology team at Gfornex Technologies in Madurai.",
-    url: canonical("/careers"),
-  });
+usePageMeta({
+  title: "Technology Jobs & Careers in Madurai",
+  description:
+    "Explore career opportunities at Gfornex Technologies in Madurai. Discover job openings and apply for roles that match your skills and interests.",
+  url: canonical("/careers"),
+});
 
   const clearFilters = () => {
     setEmploymentType("");
@@ -321,17 +79,16 @@ export default function Career() {
                 </Eyebrow>
 
                 <h1 className="mt-3 font-heading text-3xl font-bold leading-tight tracking-tight text-brand-950 sm:text-4xl lg:text-5xl">
-                  Build your{" "}
-                  <span className="text-brand-500">
-                    future with us.
-                  </span>
+                                    Build your{" "}
+                    <span className="text-brand-500">
+                      technology career in Madurai.
+                    </span> 
                 </h1>
 
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
-                  Join our technology-driven team in Madurai.
-                  Explore career opportunities, collaborate with
-                  passionate people and build meaningful digital
-                  solutions.
+                  Explore career opportunities at Gfornex Technologies
+                    in Madurai. Join a collaborative team focused on
+                    technology, innovation and professional growth.
                 </p>
               </div>
 
@@ -368,10 +125,10 @@ export default function Career() {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-heading text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl">
-                  Open{" "}
-                  <span className="text-brand-500">
-                    positions
-                  </span>
+               Current{" "}
+                    <span className="text-brand-500">
+                      Job Openings
+                    </span>
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-500">

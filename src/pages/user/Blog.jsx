@@ -1,191 +1,4 @@
-// import { useState } from "react";
-// import { Link } from "react-router-dom";
-// import { ArrowUpRight, FileText, Search, CalendarDays } from "lucide-react";
-// import {
-//   usePublicQuery,
-//   withQuery,
-//   usePageMeta,
-//   canonical,
-//   Reveal,
-//   Eyebrow,
-//   Loading,
-//   Empty,
-//   Pagination,
-//   dateText,
-//   inputClass,
-//   buttonClass,
-//   idOf,
-// } from "./_public";
-// export default function Blog() {
-//   const [page, setPage] = useState(1),
-//     [categoryInput, setCategoryInput] = useState(""),
-//     [category, setCategory] = useState("");
-//   const limit = 9,
-//     q = usePublicQuery(withQuery("/blogs", { page, limit, category })),
-//     blogs = q.data?.data || [];
-//   usePageMeta({
-//     title: "Blog & Insights",
-//     description:
-//       "Explore Gfornex Technologies articles about web development, software, SEO, digital marketing and technology.",
-//     url: canonical("/blog"),
-//   });
-//   return (
-//     <main className="bg-white text-brand-950">
-//       <section className="overflow-hidden px-5 pb-16 pt-36 sm:px-8 sm:pt-44 lg:pb-24">
-//         <div className="container-width">
-//           <Reveal>
-//             <Eyebrow>Gfornex Technologies · Blog</Eyebrow>
-//             <h1 className="mt-8 max-w-5xl font-heading text-[clamp(3.5rem,9vw,8rem)] font-extrabold leading-[0.95] tracking-[-.075em] text-brand-950">
-//               Ideas for a <br />
-//               <span className="text-brand-500">digital future.</span>
-//             </h1>
-//             <p className="mt-8 max-w-xl text-base leading-8 text-slate-500 sm:text-lg">
-//               Perspectives, practical insights and updates from the world of web
-//               development, software and digital innovation.
-//             </p>
-//           </Reveal>
-//         </div>
-//       </section>
-//       <section className="bg-[#f5f6f8] px-5 py-20 sm:px-8 sm:py-28">
-//         <div className="container-width">
-//           <Reveal>
-//             <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-//               <div>
-//                 <Eyebrow>Latest articles</Eyebrow>
-//                 <h2 className="mt-5 font-heading text-4xl font-bold tracking-tight text-brand-950 sm:text-6xl">
-//                   Explore <span className="text-brand-500">our insights.</span>
-//                 </h2>
-//               </div>
-//               <form
-//                 onSubmit={(e) => {
-//                   e.preventDefault();
-//                   setCategory(categoryInput.trim());
-//                   setPage(1);
-//                 }}
-//                 className="flex flex-wrap items-end gap-2"
-//               >
-//                 <label className="flex flex-col gap-2 text-xs font-semibold text-slate-500">
-//                   Category
-//                   <input
-//                     value={categoryInput}
-//                     onChange={(e) => setCategoryInput(e.target.value)}
-//                     className={inputClass + " min-w-44"}
-//                     placeholder="Exact category name"
-//                   />
-//                 </label>
-//                 <button type="submit" className={buttonClass + " px-5 py-3"}>
-//                   <Search size={16} /> Filter
-//                 </button>
-//                 {category && (
-//                   <button
-//                     type="button"
-//                     className="p-3 text-sm font-semibold text-brand-600"
-//                     onClick={() => {
-//                       setCategoryInput("");
-//                       setCategory("");
-//                       setPage(1);
-//                     }}
-//                   >
-//                     Clear
-//                   </button>
-//                 )}
-//               </form>
-//             </div>
-//           </Reveal>
-//           {q.loading ? (
-//             <Loading />
-//           ) : q.error ? (
-//             <Empty
-//               title="Unable to load articles"
-//               description={q.error}
-//               reload={q.reload}
-//             />
-//           ) : blogs.length === 0 ? (
-//             <Empty
-//               title="No published articles"
-//               description="New insights will appear here once published."
-//               icon={FileText}
-//             />
-//           ) : (
-//             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-//               {blogs.map((blog, i) => (
-//                 <Reveal
-//                   key={idOf(blog)}
-//                   delay={Math.min(i * 0.05, 0.2)}
-//                   className="h-full"
-//                 >
-//                   <Link
-//                     to={"/blog/" + blog.slug}
-//                     className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-brand-100 bg-white transition hover:border-brand-300 hover:shadow-xl"
-//                   >
-//                     <div className="relative aspect-[16/10] overflow-hidden bg-brand-950">
-//                       {blog.coverImage?.url ? (
-//                         <img
-//                           src={blog.coverImage.url}
-//                           alt={blog.coverImage.alt || blog.title}
-//                           loading="lazy"
-//                           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-//                         />
-//                       ) : (
-//                         <div className="flex h-full flex-col justify-center gap-3 p-7 text-white">
-//                           <FileText
-//                             size={35}
-//                             strokeWidth={1.4}
-//                             className="text-brand-400"
-//                           />
-//                           <span className="font-heading text-2xl font-extrabold leading-tight tracking-tight">
-//                             Gfornex{" "}
-//                             <span className="text-brand-400">Insights.</span>
-//                           </span>
-//                         </div>
-//                       )}
-//                     </div>
-//                     <div className="flex flex-1 flex-col p-6">
-//                       <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-semibold">
-//                         <span className="rounded-full bg-brand-50 px-3 py-1 text-brand-600">
-//                           {blog.category || "General"}
-//                         </span>
-//                         {blog.publishedAt && (
-//                           <span className="inline-flex items-center gap-1 text-slate-500">
-//                             <CalendarDays size={13} />
-//                             {dateText(blog.publishedAt)}
-//                           </span>
-//                         )}
-//                       </div>
-//                       <h3 className="font-heading text-2xl font-bold leading-tight tracking-tight text-brand-950 transition group-hover:text-brand-600">
-//                         {blog.title}
-//                       </h3>
-//                       {blog.excerpt && (
-//                         <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-500">
-//                           {blog.excerpt}
-//                         </p>
-//                       )}
-//                       <div className="mt-auto flex items-center justify-between gap-2 pt-6">
-//                         <span className="text-xs font-medium text-slate-500">
-//                           {blog.author || "Gfornex Technologies"}
-//                         </span>
-//                         <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-600">
-//                           Read article <ArrowUpRight size={17} />
-//                         </span>
-//                       </div>
-//                     </div>
-//                   </Link>
-//                 </Reveal>
-//               ))}
-//             </div>
-//           )}
-//           <Pagination
-//             page={page}
-//             setPage={setPage}
-//             limit={limit}
-//             total={q.data?.total || 0}
-//             totalPages={q.data?.totalPages}
-//           />
-//         </div>
-//       </section>
-//     </main>
-//   );
-// }
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -232,12 +45,12 @@ export default function Blog() {
   const blogs = q.data?.data || [];
   const total = q.data?.total || 0;
 
-  usePageMeta({
-    title: "Blog & Insights",
-    description:
-      "Explore Gfornex Technologies articles about web development, software, SEO, digital marketing and technology.",
-    url: canonical("/blog"),
-  });
+ usePageMeta({
+  title: "Web Development, SEO & Digital Marketing Blog",
+  description:
+    "Explore expert insights, practical guides and articles from Gfornex Technologies on website development, software, SEO and digital marketing.",
+  url: canonical("/blog"),
+});
 
   const clearFilters = () => {
     setCategoryInput("");
@@ -259,16 +72,16 @@ export default function Blog() {
                 </Eyebrow>
 
                 <h1 className="mt-3 font-heading text-3xl font-bold leading-tight tracking-tight text-brand-950 sm:text-4xl lg:text-5xl">
-                  Ideas, insights &{" "}
+                                  Technology &{" "}
                   <span className="text-brand-500">
-                    innovation.
+                    Digital Marketing Insights
                   </span>
                 </h1>
 
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
-                  Explore practical insights, industry trends and
-                  the latest updates in web development, software,
-                  SEO and digital marketing.
+                  Explore practical guides, industry insights and the
+latest trends in website development, custom software,
+SEO and digital marketing from Gfornex Technologies.
                 </p>
               </div>
 

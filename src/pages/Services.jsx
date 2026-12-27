@@ -1313,10 +1313,9 @@ const BUSINESS = {
 };
 
 const PAGE_URL = `${BUSINESS.url}/services`;
-const PAGE_TITLE = "Web Development & SEO Company in Madurai | Gfornex";
+const PAGE_TITLE = "Web Development & Digital Marketing Services in Madurai";
 const PAGE_DESCRIPTION =
-  "Gfornex Technologies, Madurai: website, custom software and mobile app development, SEO, Google Business Profile, Google Ads and Meta Ads services.";
-
+  "Gfornex offers web development, digital marketing, SEO, mobile app development, custom software, Google Ads and Meta Ads services in Madurai.";
 const faqs = [
   {
     q: "Which services does Gfornex Technologies offer in Madurai?",
@@ -1674,10 +1673,11 @@ export default function Services() {
               <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-600 sm:text-[10px]">Your digital growth partner</span>
             </motion.div>
             <motion.h1 variants={reveal} className="text-[2.8rem] font-semibold leading-[1.04] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-[3.6rem]">
-              Web Development &amp; Digital Marketing Company <span className="text-blue-600">in Madurai</span>
-            </motion.h1>
+                        Web Development &amp; Digital Marketing Services
+                        <span className="text-blue-600">in Madurai</span>     
+                               </motion.h1>
             <motion.p variants={reveal} className="mt-7 max-w-lg text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-              Your brand. Your vision. Built for growth. Gfornex Technologies builds websites, apps and custom software, with SEO and marketing that help customers discover you.
+              Gfornex Technologies provides professional website development, custom software, mobile app development, SEO and digital marketing services to help businesses in Madurai grow online.
             </motion.p>
             <motion.div variants={reveal} className="mt-9 flex flex-wrap gap-3">
               <a href="/contact" className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700">Start your project <ArrowUpRight size={17}/></a>

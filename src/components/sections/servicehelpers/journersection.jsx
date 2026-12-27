@@ -1370,7 +1370,7 @@ export default function JourneySection() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="max-w-md text-base leading-8 text-slate-600">
-              GFORNEX builds the digital foundation your business stands on, improves how customers find you across search and maps, and creates the opportunities that turn attention into enquiries and revenue.
+              Gfornex builds the digital foundation your business stands on, improves how customers find you across search and maps, and creates the opportunities that turn attention into enquiries and revenue.
             </p>
           </Reveal>
         </div>
