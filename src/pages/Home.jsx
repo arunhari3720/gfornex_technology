@@ -899,73 +899,128 @@ function FAQSection() {
 
 /* ---------- SEO ---------- */
 const SITE_URL = "https://gfornex.com/";
-const PAGE_TITLE =
-  "Web Development & Digital Marketing in Madurai | Gfornex";
- const PAGE_DESCRIPTION =
-  "Gfornex Technologies is a web development and digital marketing company in Madurai offering website design, custom software, SEO, Google Ads and Meta Ads.";
-const OG_IMAGE =
-  "https://res.cloudinary.com/ypkrlgno/image/upload/f_jpg,q_auto,c_fill,w_1200,h_630/v1796868918/Neon_Blue_Web_Development_Workspace.png";
 
-// Add telephone, streetAddress and postalCode once confirmed
+const PAGE_TITLE =
+  "Web Development & Digital Marketing Company in Madurai | Gfornex";
+
+const PAGE_DESCRIPTION =
+  "Gfornex Technologies is a web development and digital marketing company in Madurai offering website design, SEO, mobile apps and custom software.";
+
+const OG_DESCRIPTION =
+  "Grow your business with Gfornex Technologies. Explore professional website development, SEO, custom software, mobile apps and digital marketing services in Madurai.";
+
+const TWITTER_DESCRIPTION =
+  "Professional website development, SEO, digital marketing, mobile apps and custom software services in Madurai.";
+
+const OG_IMAGE =
+  "https://res.cloudinary.com/ypkrlgno/image/upload/f_png,w_1200,h_630,c_pad,b_white/v1796132002/fornex-mark-light_1.svg";
+
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://gfornex.com/#organization",
   name: "Gfornex Technologies",
   url: SITE_URL,
-  description: PAGE_DESCRIPTION,
+  description:
+    "Gfornex Technologies is a web development and digital marketing company in Madurai offering website development, mobile app development, custom software development, SEO, branding, Google Ads and Meta Ads services.",
   image: OG_IMAGE,
+  telephone: [
+    "+917092532613",
+    "+917397052527",
+  ],
+  email: "gfornextechnologies@gmail.com",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Rajan Nagar, Thiruppalai",
     addressLocality: "Madurai",
     addressRegion: "Tamil Nadu",
     addressCountry: "IN",
   },
-  areaServed: "Madurai",
+  areaServed: {
+    "@type": "City",
+    name: "Madurai",
+    containedInPlace: {
+      "@type": "State",
+      name: "Tamil Nadu",
+    },
+  },
 };
 
 function setHeadTag(selector, tagName, attributes) {
   let tag = document.head.querySelector(selector);
+
   if (!tag) {
     tag = document.createElement(tagName);
     document.head.appendChild(tag);
   }
-  Object.entries(attributes).forEach(([key, value]) => tag.setAttribute(key, value));
+
+  Object.entries(attributes).forEach(([key, value]) =>
+    tag.setAttribute(key, value)
+  );
 }
 
-/* ---------- PAGE ---------- */
 export default function Home() {
   useEffect(() => {
     document.title = PAGE_TITLE;
 
     const meta = (attr, key, content) =>
-      setHeadTag(`meta[${attr}="${key}"]`, "meta", { [attr]: key, content });
+      setHeadTag(
+        `meta[${attr}="${key}"]`,
+        "meta",
+        {
+          [attr]: key,
+          content,
+        }
+      );
 
     meta("name", "description", PAGE_DESCRIPTION);
-    meta("name", "robots", "index, follow");
+    meta("name", "robots", "index, follow, max-image-preview:large");
+
+    document.querySelector('meta[name="keywords"]')?.remove();
 
     meta("property", "og:title", PAGE_TITLE);
-    meta("property", "og:description", PAGE_DESCRIPTION);
+    meta("property", "og:description", OG_DESCRIPTION);
     meta("property", "og:type", "website");
     meta("property", "og:site_name", "Gfornex Technologies");
     meta("property", "og:locale", "en_IN");
     meta("property", "og:url", SITE_URL);
+
     meta("property", "og:image", OG_IMAGE);
+    meta("property", "og:image:secure_url", OG_IMAGE);
+    meta("property", "og:image:type", "image/png");
+    meta("property", "og:image:width", "1200");
+    meta("property", "og:image:height", "630");
+    meta(
+      "property",
+      "og:image:alt",
+      "Gfornex Technologies - Web Development and Digital Marketing Company in Madurai"
+    );
 
     meta("name", "twitter:card", "summary_large_image");
     meta("name", "twitter:title", PAGE_TITLE);
-    meta("name", "twitter:description", PAGE_DESCRIPTION);
+    meta("name", "twitter:description", TWITTER_DESCRIPTION);
     meta("name", "twitter:image", OG_IMAGE);
+    meta(
+      "name",
+      "twitter:image:alt",
+      "Gfornex Technologies official brand image"
+    );
 
-    setHeadTag('link[rel="canonical"]', "link", { rel: "canonical", href: SITE_URL });
+    setHeadTag('link[rel="canonical"]', "link", {
+      rel: "canonical",
+      href: SITE_URL,
+    });
   }, []);
 
   return (
-    // overflow-x-clip (not overflow-hidden) so the sticky column in "Why" works
-    <main className="overflow-x-clip bg-white">
+    <main id="top" className="overflow-x-clip bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(businessSchema),
+        }}
       />
+
       <HeroSection />
       <Marquee />
       <ServicesSection />
