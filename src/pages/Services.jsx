@@ -1,4 +1,3 @@
-
 // // import { motion } from "motion/react";
 // // import { useEffect } from "react";
 // // import {
@@ -135,8 +134,6 @@
 // //   );
 // // }
 
-
-
 // // const platformServices = [
 // //   {
 // //     number: "01",
@@ -271,8 +268,6 @@
 // //   );
 // // }
 
-
-
 // // function ServiceOverview() {
 // //   const colors = {
 // //     blue: "bg-blue-50 text-blue-600",
@@ -392,7 +387,7 @@
 // //             </motion.div>
 // //             <motion.h1 variants={reveal} className="text-[2.8rem] font-semibold leading-[1.04] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-[3.6rem]">
 // //                         Web Development &amp; Digital Marketing Services
-// //                         <span className="text-blue-600">in Madurai</span>     
+// //                         <span className="text-blue-600">in Madurai</span>
 // //                                </motion.h1>
 // //             <motion.p variants={reveal} className="mt-7 max-w-lg text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
 // //               Gfornex Technologies provides professional website development, custom software, mobile app development, SEO and digital marketing services to help businesses in Madurai grow online.
@@ -527,7 +522,11 @@
 
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRightOutlined, CheckOutlined, PlusOutlined } from "@ant-design/icons";
+import {
+  ArrowRightOutlined,
+  CheckOutlined,
+  PlusOutlined,
+} from "@ant-design/icons";
 import { motion, useReducedMotion } from "motion/react";
 import { services } from "../data/services";
 import { ServiceIcon } from "../components/services/ServicePageLayout";
@@ -541,6 +540,8 @@ const description =
 const summaries = {
   "web-development":
     "Give customers a fast, mobile-friendly website where they can compare services, view your work and request a quote.",
+    "ui-ux-design":
+    "Test how people navigate your website or app with an interactive prototype before development begins.",
   "digital-marketing":
     "Reach potential customers with Google Ads and Meta Ads. Track which campaigns bring calls and enquiries.",
   seo: "Improve site structure, page speed and content so search engines can find and understand your service pages.",
@@ -552,108 +553,196 @@ const summaries = {
     "Sell online with a searchable product catalogue, mobile checkout and order management for your team.",
   "google-business-profile":
     "Help nearby customers find your business on Google Search and Maps with accurate hours, services and location details.",
-  "ui-ux-design":
-    "Test how people navigate your website or app with an interactive prototype before development begins.",
+  
 };
 
 const guide = {
   "web-development": {
     goal: "Help visitors decide whether to get in touch.",
     body: "We start with the questions people ask before calling you. We use those questions to plan your pages, write clear navigation labels and put enquiry options where visitors need them. We then test the site on phones and desktops, including what happens after someone submits a form.",
-    work: ["Page structure and responsive layouts", "Service pages, portfolios and enquiry forms", "Loading speed and form delivery checks"],
-    example: "A building contractor in Madurai could group completed projects by property type. Visitors could open a project and request a similar estimate without having to describe it from scratch.",
+    work: [
+      "Page structure and responsive layouts",
+      "Service pages, portfolios and enquiry forms",
+      "Loading speed and form delivery checks",
+    ],
+    example:
+      "A building contractor in Madurai could group completed projects by property type. Visitors could open a project and request a similar estimate without having to describe it from scratch.",
   },
   "digital-marketing": {
     goal: "Find out which campaigns bring useful enquiries.",
     body: "We agree on what counts as a useful response, such as a booked consultation or a request for a wholesale price list. We match each ad to a landing page and compare campaign results with the enquiries your sales team receives.",
-    work: ["Google Ads search campaigns and Meta Ads creatives", "Landing pages matched to each offer", "Conversion tracking and cost per qualified enquiry"],
-    example: "A training centre could run separate campaigns for weekday and weekend courses. Recording the course preference on each form helps the team see which ads lead to enrolments.",
+    work: [
+      "Google Ads search campaigns and Meta Ads creatives",
+      "Landing pages matched to each offer",
+      "Conversion tracking and cost per qualified enquiry",
+    ],
+    example:
+      "A training centre could run separate campaigns for weekday and weekend courses. Recording the course preference on each form helps the team see which ads lead to enrolments.",
   },
   seo: {
     goal: "Make the right page easier to find in search.",
     body: "We check which pages search engines can access, what people search for and where several pages compete for the same query. We then prioritise technical fixes, improve headings and page copy, and connect related pages with useful internal links.",
-    work: ["Technical SEO audit and indexing checks", "Keyword research and on-page improvements", "Search Console reviews of clicks, impressions and queries"],
-    example: "A repair business could give installation and maintenance separate pages. Someone searching for annual maintenance could then find the visit schedule, coverage and contact form in one place.",
+    work: [
+      "Technical SEO audit and indexing checks",
+      "Keyword research and on-page improvements",
+      "Search Console reviews of clicks, impressions and queries",
+    ],
+    example:
+      "A repair business could give installation and maintenance separate pages. Someone searching for annual maintenance could then find the visit schedule, coverage and contact form in one place.",
   },
   "mobile-app-development": {
     goal: "Make repeat tasks quicker on a phone.",
     body: "An app is most useful when customers return regularly. We map one frequent task, build a prototype and test it before connecting it to your backend. We also plan for weak connections, expired sessions and actions that customers need to undo.",
-    work: ["Android and iOS screen designs", "Sign-in, API integration and notification preferences", "Device testing and release preparation"],
-    example: "A fitness studio could let members check available classes, reserve a place and move a booking. The app could show the next session as soon as a member signs in.",
+    work: [
+      "Android and iOS screen designs",
+      "Sign-in, API integration and notification preferences",
+      "Device testing and release preparation",
+    ],
+    example:
+      "A fitness studio could let members check available classes, reserve a place and move a booking. The app could show the next session as soon as a member signs in.",
   },
   "custom-software": {
     goal: "Keep everyone working from the same information.",
     body: "We follow a real task through your business, from the first request to final approval. We identify where staff copy information or wait for updates, then build a shared workflow with access controls for each role.",
-    work: ["Workflow mapping and role-based permissions", "Dashboards, approval queues and change history", "Data imports and connections to existing systems"],
-    example: "A distributor could let sales staff enter orders while warehouse staff update dispatch status. Managers could see overdue orders without collecting separate reports from each team.",
+    work: [
+      "Workflow mapping and role-based permissions",
+      "Dashboards, approval queues and change history",
+      "Data imports and connections to existing systems",
+    ],
+    example:
+      "A distributor could let sales staff enter orders while warehouse staff update dispatch status. Managers could see overdue orders without collecting separate reports from each team.",
   },
   "ecommerce-development": {
     goal: "Make it easy to choose, pay and track an order.",
     body: "We organise your catalogue around how people compare products, including size, pack quantity and availability. We design the cart and checkout alongside the order tools your staff use, then test payment success, payment failure and order updates.",
-    work: ["Product filters, variants and stock information", "Cart, shipping options and payment gateway integration", "Order management and customer confirmations"],
-    example: "A grocery store could show the price per pack and per carton, let shoppers choose local delivery and display the full delivery charge before payment.",
+    work: [
+      "Product filters, variants and stock information",
+      "Cart, shipping options and payment gateway integration",
+      "Order management and customer confirmations",
+    ],
+    example:
+      "A grocery store could show the price per pack and per carton, let shoppers choose local delivery and display the full delivery charge before payment.",
   },
   "google-business-profile": {
     goal: "Help nearby customers plan a call or visit.",
     body: "For eligible businesses, we review how your details appear on Google Search and Maps. We check the business category, hours, contact details and location or service area against how you operate. We also help you plan updates when those details change.",
-    work: ["Profile review and category selection", "Service descriptions, photos and special hours", "Review response guidance and profile performance checks"],
-    example: "A Madurai showroom could publish festival opening hours, add a photo of the entrance and link to its product range so customers can plan their trip.",
+    work: [
+      "Profile review and category selection",
+      "Service descriptions, photos and special hours",
+      "Review response guidance and profile performance checks",
+    ],
+    example:
+      "A Madurai showroom could publish festival opening hours, add a photo of the entrance and link to its product range so customers can plan their trip.",
   },
   "ui-ux-design": {
     goal: "Spot confusing steps before you build.",
     body: "We turn a customer task into a sequence of screens and make a clickable prototype. We review where people hesitate, simplify the wording and refine the layout. Developers get reusable components with clear instructions for loading, error and success states.",
-    work: ["User journeys and wireframes", "Interactive prototypes and usability reviews", "Responsive designs and component specifications"],
-    example: "A booking team could test whether first-time visitors understand the difference between reserving a slot and paying a deposit. The prototype lets the team try different labels before development.",
+    work: [
+      "User journeys and wireframes",
+      "Interactive prototypes and usability reviews",
+      "Responsive designs and component specifications",
+    ],
+    example:
+      "A booking team could test whether first-time visitors understand the difference between reserving a slot and paying a deposit. The prototype lets the team try different labels before development.",
   },
 };
 
 function ServiceGuide() {
   return (
-    <section aria-labelledby="guide-title" className="border-t border-slate-200 py-14 lg:py-20">
-      <h2 id="guide-title" className="font-heading text-4xl font-extrabold leading-tight tracking-[-.055em] sm:text-5xl lg:text-6xl">
+    <section
+      aria-labelledby="guide-title"
+      className="border-t border-slate-200 py-14 lg:py-20"
+    >
+      <h2
+        id="guide-title"
+        className="font-heading text-4xl font-extrabold leading-tight tracking-[-.055em] sm:text-5xl lg:text-6xl"
+      >
         What each service <span className="text-[#397ee9]">includes.</span>
       </h2>
       <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-        Compare the work involved and see how each service could fit your business.
-        We agree on the features and deliverables with you before the project starts.
+        Compare the work involved and see how each service could fit your
+        business. We agree on the features and deliverables with you before the
+        project starts.
       </p>
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(250px,1fr)_2.3fr] lg:gap-16">
-        <nav aria-label="Jump to a service" className="rounded-3xl bg-[#f3f7ff] p-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-          <p className="mb-3 px-2 text-xs font-bold uppercase tracking-[.15em] text-blue-700">Jump to a service</p>
-          {services.map(({slug,name},i) => (
-            <a key={slug} href={"#guide-"+slug} className="flex items-center gap-3 rounded-xl px-2 py-3 text-sm font-semibold transition hover:bg-white hover:text-blue-700">
-              <span className="text-xs tabular-nums text-blue-700">{String(i+1).padStart(2,"0")}</span>
+        <nav
+          aria-label="Jump to a service"
+          className="rounded-3xl bg-[#f3f7ff] p-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto"
+        >
+          <p className="mb-3 px-2 text-xs font-bold uppercase tracking-[.15em] text-blue-700">
+            Jump to a service
+          </p>
+          {services.map(({ slug, name }, i) => (
+            <a
+              key={slug}
+              href={"#guide-" + slug}
+              className="flex items-center gap-3 rounded-xl px-2 py-3 text-sm font-semibold transition hover:bg-white hover:text-blue-700"
+            >
+              <span className="text-xs tabular-nums text-blue-700">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               {name}
             </a>
           ))}
         </nav>
         <div className="min-w-0">
-          {services.map(({slug,name,description},i) => {
+          {services.map(({ slug, name, description }, i) => {
             const details = guide[slug];
             return (
-              <article key={slug} id={"guide-"+slug} className="scroll-mt-28 border-b border-slate-200 py-12 first:pt-0 last:border-0 last:pb-0">
+              <article
+                key={slug}
+                id={"guide-" + slug}
+                className="scroll-mt-28 border-b border-slate-200 py-12 first:pt-0 last:border-0 last:pb-0"
+              >
                 <div className="flex items-baseline gap-3">
-                  <span aria-hidden className="text-sm font-bold tabular-nums text-blue-600">{String(i+1).padStart(2,"0")}</span>
-                  <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{name}</h3>
+                  <span
+                    aria-hidden
+                    className="text-sm font-bold tabular-nums text-blue-600"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                    {name}
+                  </h3>
                 </div>
-                {details && <p className="mt-5 text-lg font-semibold text-blue-700">{details.goal}</p>}
-                <p className="mt-3 text-base leading-7 text-slate-600">{details?.body || description}</p>
+                {details && (
+                  <p className="mt-5 text-lg font-semibold text-blue-700">
+                    {details.goal}
+                  </p>
+                )}
+                <p className="mt-3 text-base leading-7 text-slate-600">
+                  {details?.body || description}
+                </p>
                 {details && (
                   <div className="my-6 grid gap-6 md:grid-cols-2">
                     <ul className="space-y-3 self-center">
-                      {details.work.map(line => (
-                        <li key={line} className="flex gap-3 text-[15px] leading-6 text-slate-700">
-                          <CheckOutlined aria-hidden className="mt-1 shrink-0 self-start text-blue-600" />{line}
+                      {details.work.map((line) => (
+                        <li
+                          key={line}
+                          className="flex gap-3 text-[15px] leading-6 text-slate-700"
+                        >
+                          <CheckOutlined
+                            aria-hidden
+                            className="mt-1 shrink-0 self-start text-blue-600"
+                          />
+                          {line}
                         </li>
                       ))}
                     </ul>
                     <div className="rounded-2xl bg-blue-50 p-5">
-                      <h4 className="mb-2 text-sm font-bold text-blue-800">Example project</h4>
-                      <p className="text-[15px] leading-6 text-slate-700">{details.example}</p>
+                      <h4 className="mb-2 text-sm font-bold text-blue-800">
+                        Example project
+                      </h4>
+                      <p className="text-[15px] leading-6 text-slate-700">
+                        {details.example}
+                      </p>
                     </div>
                   </div>
                 )}
-                <Link to={"/services/"+slug} className="inline-flex items-center gap-3 font-semibold text-blue-700 hover:underline">
+                <Link
+                  to={"/services/" + slug}
+                  className="inline-flex items-center gap-3 font-semibold text-blue-700 hover:underline"
+                >
                   Explore {name} <ArrowRightOutlined aria-hidden />
                 </Link>
               </article>
